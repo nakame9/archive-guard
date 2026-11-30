@@ -1,6 +1,7 @@
 #!/bin/bash -eu
 # Theo docs/build-integration/python_lang.md của ClusterFuzzLite: đóng gói fuzzer bằng pyinstaller vào $OUT.
-pip3 install --require-hashes -r requirements.txt
+# requirements-dev.txt như job fuzz trong tests.yml: tests/helpers.py (hạt giống) cần pytest
+pip3 install --require-hashes -r requirements-dev.txt
 pip3 install --no-deps .
 
 # Hạt giống: evasion corpus (tests/evasion.py), giống job fuzz trong tests.yml
