@@ -12,6 +12,8 @@ không được ghi ở đây.
 - Workflow `update-hashes` thôi commit mã băm vào `main` (M4 bước 2): chạy một lần mỗi ngày, gốc là bản đã ký trên
   Release `hash-db`; `archive_guard/data/malwarebazaar.txt` giờ là bản chụp đi kèm gói, không còn tự cập nhật bằng
   `git pull` → dùng `archiveguard --update-db`.
+- Job CI `differential-7zip` dùng 7-Zip 26.06 bản phát hành chính thức (github.com/ip7z/7zip), kiểm SHA-256, thay
+  cho gói `7zip` trong kho Ubuntu của runner: kết quả đối chiếu không đổi theo kho.
 
 ## [0.19.0] – 2026-11-24
 Bản phát hành đầu tiên sau 0.17.1 (0.18 không phát hành riêng): gồm M1, M3, nền 0.18 (giai đoạn A), M2 (M2a + M2b,
