@@ -73,8 +73,9 @@ archiveguard Downloads/ --require-sandbox   # từ chối quét nếu máy thi�
 
 ## Độ chính xác đã đo
 
-Trên 70 gói phần mềm sạch **chưa từng dùng để chỉnh luật**: phần mềm thông dụng bị gắn ĐÁNG NGỜ **2,0%**, công cụ
-hai mặt (debugger, kiểm thử xâm nhập, hook bàn phím) **10,5%**, NGUY HIỂM **0%**. **Recall trên mã độc thật chưa
+Trên hai bộ phần mềm sạch **chưa từng dùng để chỉnh luật** (70 và 75 gói): phần mềm thông dụng bị gắn ĐÁNG NGỜ
+**2,0%** cả hai lần, công cụ hai mặt (debugger, kiểm thử xâm nhập, hook bàn phím) **10,5%** và **4,2%**, NGUY HIỂM
+**0%**. **Recall trên mã độc thật chưa
 được đo.** Phương pháp, số liệu từng vòng và cách tự đo: [docs/BENCHMARK.md](docs/BENCHMARK.md).
 
 ## Khi nào không nên dùng

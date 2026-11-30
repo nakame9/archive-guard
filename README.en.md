@@ -73,8 +73,9 @@ The tool's output is in Vietnamese. `[T…]` is a MITRE ATT&CK ID. `khả năng`
 
 ## Measured accuracy
 
-Among 70 clean software packages **never used to tune the rules**, **2.0%** of common software and **10.5%** of dual-use tools
-(debuggers, penetration testing tools, keyboard hooks) were flagged ĐÁNG NGỜ. **0%** were flagged NGUY HIỂM. **Recall on real
+On two sets of clean software packages **never used to tune the rules** (70 and 75 packages), **2.0%** of common
+software was flagged ĐÁNG NGỜ both times, and **10.5%** and **4.2%** of dual-use tools (debuggers, penetration testing
+tools, keyboard hooks). **0%** were flagged NGUY HIỂM. **Recall on real
 malware has yet to be measured.** The methodology, results for each round, and instructions for running your own benchmark
 are in [docs/BENCHMARK.md](docs/BENCHMARK.md).
 

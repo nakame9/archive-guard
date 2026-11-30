@@ -2,7 +2,7 @@
 
 ArchiveGuard không cam kết file an toàn. Nó cho biết đã kiểm tra những gì, phát hiện những gì, và quá trình kiểm tra
 có hoàn tất, đáng tin cậy hay không. Tài liệu này trả lời: kẻ tấn công kiểm soát được gì, ArchiveGuard chặn được gì,
-và **không** chặn được gì. Áp dụng cho nhánh `main` sau bản 0.17.1. Chuỗi cung ứng và xác minh bản phát hành:
+và **không** chặn được gì. Áp dụng cho bản 0.19.0 và nhánh `main`. Chuỗi cung ứng và xác minh bản phát hành:
 [SECURITY-MODEL.md](SECURITY-MODEL.md). Cách báo lỗ hổng: [SECURITY.md](../SECURITY.md).
 
 **Bất biến cốt lõi** – mọi thay đổi code phải giữ: *nếu một bước bắt buộc không hoàn tất, kết luận không bao giờ là

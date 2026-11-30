@@ -1,6 +1,6 @@
 # Lộ trình
 
-Cập nhật lần cuối: 2026-11-24 (bản 0.19.0). Giai đoạn hiện tại **chứng minh những gì ArchiveGuard đã tuyên bố**
+Cập nhật lần cuối: 2026-11-30 (bản 0.19.0). Giai đoạn hiện tại **chứng minh những gì ArchiveGuard đã tuyên bố**
 trước khi thêm tính năng: vá lỗi đã xác nhận, ranh giới tin cậy, toàn vẹn archive, rồi mới tích hợp. Thời gian là ước
 lượng, **không** phải cam kết. Muốn góp ý hoặc nhận làm một mục: mở issue và nhắc tên mục.
 
