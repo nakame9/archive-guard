@@ -122,7 +122,9 @@ def clamav_scan(path, timeout: float = 900, commands=("clamdscan", "clamscan")) 
         # clamdscan lấy giới hạn từ clamd.conf (MaxFileSize, MaxScanSize), không đổi được từ đây.
         # --fdpass: clamd nhận file descriptor, không cần quyền đọc file của người dùng
         limits = ["--max-filesize=2047M", "--max-scansize=2047M"] if cmd == "clamscan" else ["--fdpass"]
-        left = deadline - time.monotonic()  # clamdscan lỗi rồi chuyển sang clamscan vẫn dùng chung một mốc
+        # clamdscan lỗi rồi chuyển sang clamscan vẫn dùng chung một mốc; min(): sai số làm tròn số thực của
+        # monotonic() (thấy trên Windows) có thể cho left nhỉnh hơn timeout một chút
+        left = min(timeout, deadline - time.monotonic())
         if left <= 0:
             return None
         try:
