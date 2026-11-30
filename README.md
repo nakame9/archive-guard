@@ -4,6 +4,8 @@
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![python: 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 
+> 🇬🇧 English: [README.en.md](README.en.md)
+
 Công cụ dòng lệnh quét **file nén** (ZIP, RAR, 7z, TAR, GZ, BZ2, XZ, Office Open XML…) tìm dấu hiệu **trojan,
 keylogger, worm, ransomware, stealer, backdoor/RAT, downloader** – *trước khi* bạn giải nén hay mở bất cứ thứ gì.
 

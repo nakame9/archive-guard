@@ -1,6 +1,6 @@
+# tests/ không loại: .clusterfuzzlite/Dockerfile cần tests/fuzz_zip.py; Dockerfile chính chỉ COPY đường dẫn cụ thể
 .git
 .github
-tests
 benchmark
 docs
 **/__pycache__

@@ -14,6 +14,15 @@ không được ghi ở đây.
   `git pull` → dùng `archiveguard --update-db`.
 - Job CI `differential-7zip` dùng 7-Zip 26.06 bản phát hành chính thức (github.com/ip7z/7zip), kiểm SHA-256, thay
   cho gói `7zip` trong kho Ubuntu của runner: kết quả đối chiếu không đổi theo kho.
+- ClusterFuzzLite (workflow `cflite`, cấu hình `.clusterfuzzlite/`): fuzz đường quét ZIP hằng ngày 30 phút, giữ corpus
+  giữa các lượt; PR đổi fuzzer/cấu hình chạy fuzz ngắn. Job `fuzz` 3 phút trên mọi PR giữ nguyên.
+- `README.en.md`: README tiếng Anh (tài liệu trong `docs/` vẫn tiếng Việt).
+- `benchmark/tai_bo_sach.py` in được tiếng Việt trên console Windows (trước đây lỗi `UnicodeEncodeError` ở dòng cuối).
+
+### Benchmark
+- Bộ phần mềm sạch thứ 4 (`benchmark/holdout-corpus-3.txt`, 75 gói chưa từng dùng), đo luật 0.19.0 không sửa gì:
+  ≥ ĐÁNG NGỜ 2/75 (2,7%), NGUY HIỂM 0/75, CHƯA QUÉT ĐỦ 0/75, ZIP còn byte chưa giải thích 0/53
+  (docs/BENCHMARK.md, vòng 6).
 
 ## [0.19.0] – 2026-11-24
 Bản phát hành đầu tiên sau 0.17.1 (0.18 không phát hành riêng): gồm M1, M3, nền 0.18 (giai đoạn A), M2 (M2a + M2b,

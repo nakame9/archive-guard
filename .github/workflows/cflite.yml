@@ -1,0 +1,38 @@
+name: cflite
+
+# ClusterFuzzLite cho fuzzer ZIP (tests/fuzz_zip.py, đóng gói theo .clusterfuzzlite/):
+# - PR đổi fuzzer/cấu hình: build + fuzz ngắn theo thay đổi (code-change), để biết bản build còn chạy.
+# - Hằng ngày: fuzz dài (batch); corpus giữ giữa các lượt bằng artifact của GitHub Actions (mặc định của CFLite).
+# Crash → workflow đỏ, file tái hiện nằm trong artifact. Job `fuzz` trong tests.yml vẫn chạy 3 phút trên mọi PR.
+on:
+  pull_request:
+    paths:
+      - ".clusterfuzzlite/**"
+      - "tests/fuzz_zip.py"
+      - ".github/workflows/cflite.yml"
+  schedule:
+    - cron: "41 3 * * *"
+  workflow_dispatch:
+
+permissions: read-all  # như ví dụ trong docs ClusterFuzzLite; không job nào cần ghi
+
+jobs:
+  fuzz:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - name: Build fuzzer
+        uses: google/clusterfuzzlite/actions/build_fuzzers@884713a6c30a92e5e8544c39945cd7cb630abcd1 # v1
+        with:
+          language: python
+          sanitizer: address
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Fuzz
+        uses: google/clusterfuzzlite/actions/run_fuzzers@884713a6c30a92e5e8544c39945cd7cb630abcd1 # v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          sanitizer: address
+          mode: ${{ github.event_name == 'pull_request' && 'code-change' || 'batch' }}
+          fuzz-seconds: ${{ github.event_name == 'pull_request' && 300 || 1800 }}
