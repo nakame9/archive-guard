@@ -207,6 +207,31 @@ gần tối đa (chỉ là *khả năng*). Nguồn mã băm thứ hai: URLhaus; 
   phần mềm), "mã hóa tên file lạ" (file ZIP tạo trên Windows tiếng Việt/Trung/Nhật thường không bật cờ UTF-8), phát hiện
   obfuscation JavaScript chung (JS đã minify trong gói npm).
 
+## Vòng 6 – Bộ kiểm tra 4, đo nguyên trạng (2026-11-30, bản 0.19.0)
+
+**Mục đích:** bộ phần mềm sạch thứ tư cho M2, đo luật 0.19.0 (gồm quy tắc byte lạ trong ZIP) trên các gói chưa
+từng dùng. **Không sửa luật nào** theo bộ này.
+
+**Phương pháp:** 75 gói ([`benchmark/holdout-corpus-3.txt`](../benchmark/holdout-corpus-3.txt): 51 thông dụng, 24
+công cụ hai mặt; 54 file là bản Windows), không trùng tên gói nào với 3 bộ trước. Danh sách ứng viên và quy tắc chọn
+file (bản mới nhất; wheel `win_amd64` trước, rồi wheel thuần, rồi sdist; bỏ file > 150 MB) cố định trước khi đo. Đo
+trên Windows 11, Python 3.13, không ClamAV, có YARA. Kết quả đầy đủ:
+[`results-2026-11-30-holdout3-v0.19.0.md`](../benchmark/results-2026-11-30-holdout3-v0.19.0.md).
+
+| Bộ kiểm tra 4 (75 gói) | Kết quả |
+|---|---|
+| ≥ ĐÁNG NGỜ | 2/75 = **2,7%** (KTC 95%: 0,7–9,2%); thông dụng 1/51, hai mặt 1/24 |
+| NGUY HIỂM | **0/75** (0–4,9%) |
+| CHƯA QUÉT ĐỦ | 0/75 |
+| ZIP còn byte chưa giải thích | **0/53** (0–6,8%) |
+
+Hai ca gắn cờ, cùng nhóm luật PowerShell mã hóa (không chỉnh theo bộ kiểm tra):
+
+- `nx-win32-x64-msvc` 24.1.0 (thông dụng) → `EXEC.PS_HIDDEN`: binary native của Nx chứa chuỗi `-encodedcommand` và
+  `frombase64string`.
+- `pywinrm` 0.5.0 (hai mặt) → `EXEC.PS_ENCODED`: thư viện chạy PowerShell từ xa, tự mã hóa lệnh base64 (lệnh giải mã
+  được: `Write-Error "Error"`). Đây đúng là khả năng của công cụ.
+
 ## Kết quả 2 – Phát hiện mã độc thật (recall): **CHƯA ĐO**
 
 Đây là con số quan trọng nhất và hiện **chưa có**. Lý do: môi trường phát triển không tải được mẫu mã độc,
@@ -250,7 +275,7 @@ mã độc bị **obfuscate, pack, mã hóa hoặc chưa có chữ ký** đều 
 
 ## Tái hiện các phép đo báo nhầm
 
-Ba manifest trong `benchmark/` ghi nhóm, tên file, SHA-256 và nguồn (`pypi:tên==phiên_bản` hoặc
+Bốn manifest trong `benchmark/` ghi nhóm, tên file, SHA-256 và nguồn (`pypi:tên==phiên_bản` hoặc
 `npm:tên@phiên_bản`) của từng gói. Tải lại đúng từng byte (mã băm được kiểm tra) rồi chạy công cụ:
 
 ```bash
