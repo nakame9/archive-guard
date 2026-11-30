@@ -1,4 +1,4 @@
-"""Fuzz đường quét ZIP bằng atheris (job `fuzz` trong tests.yml; không phải test của pytest).
+"""Fuzz đường quét ZIP bằng atheris (job `fuzz` trong tests.yml và ClusterFuzzLite cflite.yml; không phải test của pytest).
 
 Bất biến được kiểm: quét dữ liệu bất kỳ không bao giờ ném lỗi ra ngoài Scanner, và kết luận SẠCH luôn đi kèm
 "đã quét trọn vẹn". Hạt giống là evasion corpus (tests/evasion.py).
@@ -34,8 +34,14 @@ def write_seeds(folder: Path):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--write-seeds"]:  # .clusterfuzzlite/build.sh: chỉ ghi hạt giống rồi thoát
+        write_seeds(Path(sys.argv[2]))
+        sys.exit(0)
     seeds = next((Path(a) for a in sys.argv[1:] if not a.startswith("-")), None)
     if seeds and not any(seeds.glob("*")):
-        write_seeds(seeds)
+        try:
+            write_seeds(seeds)
+        except ImportError:  # bản đóng gói của ClusterFuzzLite không có tests/: hạt giống nằm trong *_seed_corpus.zip
+            pass
     atheris.Setup(sys.argv, one_input)
     atheris.Fuzz()
