@@ -63,7 +63,7 @@ thuật (ngưỡng báo nhầm…) được giải quyết bằng số liệu tr
 
 | Bản | Nội dung |
 |---|---|
-| 0.19.0 | M1, M3, nền 0.18 (CI xanh, YARA lỗi không ra SẠCH, kiểm chặt báo cáo worker, cổng test trước release), M2 (độ phủ byte ZIP + quy tắc byte lạ, quét entry ẩn và comment/extra field, evasion corpus, 7-Zip, fuzz), M4 bước 1 (mã băm lấy gốc từ Release đã ký), sửa crash has_trailing_zip do fuzz tìm ra |
+| 0.19.0 | M1, M3, nền 0.18 (CI xanh, YARA lỗi không ra SẠCH, kiểm chặt báo cáo worker, cổng test trước release), M2 (độ phủ byte ZIP + quy tắc byte lạ, quét entry ẩn và comment/extra field, evasion corpus, 7-Zip, fuzz), M4 bước 1–2 (mã băm lấy gốc từ Release đã ký, thôi commit vào `main`), ClusterFuzzLite, bộ phần mềm sạch thứ 4, README tiếng Anh, sửa crash has_trailing_zip do fuzz tìm ra |
 | 0.17.1 | M0: file nén gắn sau dữ liệu khác (SFX, byte rác ở đầu), treo ở FIFO, kết quả ClamAV gộp ở process chính, hard timeout với process cháu `setsid`, trạng thái sandbox macOS |
 | 0.17.0 | Macro VBA (giải nén mã nguồn), template Office từ xa, LNK, PowerShell mã hóa, cấu trúc ZIP, URLhaus, VirusTotal |
 | 0.16.0 | `--update-db` có chữ ký, file cấu hình, `--fail-on`, `--allowlist`, `--stats`; lock file có hash, release ký Sigstore + SBOM |
