@@ -72,9 +72,12 @@ jobs:
 
   differential-7zip:
     # Mọi thứ 7-Zip lấy ra được từ evasion corpus (tên + nội dung) phải đã qua ArchiveGuard, hoặc bị báo CHƯA QUÉT ĐỦ.
-    # ponytail: 7-Zip lấy từ kho Ubuntu của runner (phiên bản in ra log, chưa pin); pin bằng bản phát hành chính thức
-    # + sha256 khi kết quả bắt đầu lệch giữa các lần chạy
+    # 7-Zip pin theo bản phát hành chính thức (github.com/ip7z/7zip) + SHA-256: kết quả không đổi theo kho Ubuntu.
+    # Cập nhật: đổi 2 dòng env theo release mới, SHA-256 lấy từ trường digest của asset linux-x64.
     runs-on: ubuntu-latest
+    env:
+      SEVENZIP_VERSION: "2606"
+      SEVENZIP_SHA256: 2b539cf067b2ad48e1baa5093dbaa8818b73542d1222a0ffde9dc5f2922ea62e
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -82,7 +85,14 @@ jobs:
           python-version: "3.13"
       - run: python -m pip install --require-hashes -r requirements-dev.txt
       - run: python -m pip install --no-deps -e .
-      - run: sudo apt-get update -q && sudo apt-get install -y -q 7zip && 7zz | head -3
+      - name: 7-Zip ${{ env.SEVENZIP_VERSION }} (kiểm SHA-256)
+        run: |
+          v=$SEVENZIP_VERSION
+          curl -fsSL --retry 3 -o /tmp/7z.tar.xz \
+            "https://github.com/ip7z/7zip/releases/download/${v:0:2}.${v:2}/7z$v-linux-x64.tar.xz"
+          echo "$SEVENZIP_SHA256  /tmp/7z.tar.xz" | sha256sum -c -
+          sudo tar -xJf /tmp/7z.tar.xz -C /usr/local/bin 7zz
+          7zz | head -3
       - run: pytest -q -rs tests/test_evasion.py
 
   fuzz:
