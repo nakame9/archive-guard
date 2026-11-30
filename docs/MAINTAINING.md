@@ -7,7 +7,7 @@ Mọi việc chỉ người có quyền ghi vào repo mới làm: phát hành, c
 
 | Việc | Ở đâu | Trạng thái |
 |---|---|---|
-| Bật **Private vulnerability reporting** (SECURITY.md dẫn tới đây) | Settings → Code security | ⚠️ đang tắt |
+| Bật **Private vulnerability reporting** (SECURITY.md dẫn tới đây) | Settings → Code security | ✅ đã bật (2026-11-30) |
 | Khóa ký tag: `git config --global gpg.format ssh`, `git config --global user.signingkey ~/.ssh/id_ed25519.pub`; thêm khóa vào GitHub dưới dạng **Signing key** | Settings (tài khoản) → SSH and GPG keys | |
 | Bắt buộc tag có chữ ký | Settings → Rules → Rulesets → nhắm vào tag → Require signed commits | tùy chọn |
 | Môi trường `pypi`, bật *Required reviewers* | Settings → Environments | |

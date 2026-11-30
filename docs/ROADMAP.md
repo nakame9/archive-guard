@@ -12,7 +12,6 @@ trúc file nén, giải nén an toàn trong sandbox, và kết luận CHƯA QUÉ
 
 | Việc | Vì sao quan trọng |
 |---|---|
-| Bật **Private vulnerability reporting** (Settings → Code security) | Liên kết báo lỗ hổng riêng tư trong SECURITY.md chỉ hoạt động khi bật – **hiện đang tắt** |
 | Thiết lập PyPI Trusted Publisher, ký tag `v0.19.0` → bản phát hành đầu tiên | Người dùng cài được bằng `pip install archive-guard` với attestation PEP 740; các ví dụ trong INTEGRATION.md trỏ tới tag này |
 | **Đo recall trên mã độc thật** trong máy ảo (`benchmark/lay_mau.py`) | Con số quan trọng nhất còn thiếu; quyết định thứ tự backlog ở M4 |
 
