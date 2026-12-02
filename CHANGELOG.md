@@ -6,9 +6,14 @@ trước 1.0, MINOR tăng khi có tính năng mới hoặc thay đổi hành vi.
 Danh sách mã băm MalwareBazaar được cập nhật tự động mỗi ngày trên Release `hash-db` (lấy bằng `--update-db`) và
 không được ghi ở đây.
 
-## [Chưa phát hành]
+## [0.19.0] – 2026-11-30
+Bản phát hành đầu tiên sau 0.17.1 (0.18 không phát hành riêng): gồm M1, M3, nền 0.18 (giai đoạn A), M2 (M2a + M2b,
+quét comment/extra field, ClusterFuzzLite, bộ phần mềm sạch thứ 4) và bước 1–2 của M4.
 
 ### Thay đổi
+- Workflow `update-hashes` lấy bản đã ký gần nhất từ Release `hash-db` (xác minh chữ ký Sigstore) làm gốc trước khi
+  gộp mã mới, và các lượt chạy nối tiếp nhau: chuẩn bị bỏ bước commit mã băm vào `main` (M4) mà không mất lịch sử.
+  Tải/xác minh lỗi → dừng, không đăng gì.
 - Workflow `update-hashes` thôi commit mã băm vào `main` (M4 bước 2): chạy một lần mỗi ngày, gốc là bản đã ký trên
   Release `hash-db`; `archive_guard/data/malwarebazaar.txt` giờ là bản chụp đi kèm gói, không còn tự cập nhật bằng
   `git pull` → dùng `archiveguard --update-db`.
@@ -23,15 +28,6 @@ không được ghi ở đây.
 - Bộ phần mềm sạch thứ 4 (`benchmark/holdout-corpus-3.txt`, 75 gói chưa từng dùng), đo luật 0.19.0 không sửa gì:
   ≥ ĐÁNG NGỜ 2/75 (2,7%), NGUY HIỂM 0/75, CHƯA QUÉT ĐỦ 0/75, ZIP còn byte chưa giải thích 0/53
   (docs/BENCHMARK.md, vòng 6).
-
-## [0.19.0] – 2026-11-24
-Bản phát hành đầu tiên sau 0.17.1 (0.18 không phát hành riêng): gồm M1, M3, nền 0.18 (giai đoạn A), M2 (M2a + M2b,
-quét comment/extra field) và bước 1 của M4.
-
-### Thay đổi
-- Workflow `update-hashes` lấy bản đã ký gần nhất từ Release `hash-db` (xác minh chữ ký Sigstore) làm gốc trước khi
-  gộp mã mới, và các lượt chạy nối tiếp nhau: chuẩn bị bỏ bước commit mã băm vào `main` (M4) mà không mất lịch sử.
-  Tải/xác minh lỗi → dừng, không đăng gì.
 
 ### Thay đổi nội bộ (không đổi hành vi)
 - `cli.main()` tách thành các hàm một trách nhiệm (`_parser`, `_check_args`, `_run_updates`, `_scanner`,
