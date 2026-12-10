@@ -56,4 +56,11 @@ jobs:
           gh release upload hash-db dist/malwarebazaar.txt dist/malwarebazaar.txt.sigstore.json \
             --repo "$GITHUB_REPOSITORY" --clobber
       - name: Tự kiểm tra như admin (tải về + xác minh chữ ký)
-        run: archiveguard --update-db
+        # ngay sau --clobber, file vừa thay có thể chưa tải được (HTTP 404 "blob does not exist", lượt 2026-12-07):
+        # thử lại tối đa 4 lần, cách 30 giây; vẫn lỗi thì workflow đỏ
+        run: |
+          for i in 1 2 3 4; do
+            archiveguard --update-db && exit 0
+            sleep 30
+          done
+          exit 1
