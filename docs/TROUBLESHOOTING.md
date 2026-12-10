@@ -20,6 +20,7 @@ Tìm theo **thông báo** in ra (gõ Ctrl+F với một đoạn của nó). Mã 
 | `ClamAV không chạy được hoặc hết thời gian quét (thiếu cơ sở dữ liệu? …)` | Có `clamscan` nhưng chưa có cơ sở dữ liệu chữ ký, hoặc hết giờ, hoặc thiếu RAM | `sudo freshclam`; tăng `--timeout`; với `--worker-memory` dưới ~1,5 GB thì ClamAV không chạy được; hoặc `--no-clamav` |
 | `worker bị dừng sau N giây (hard timeout)` | Worker treo hoặc file quá nặng | Tăng `--worker-timeout`/`--timeout`; nếu lặp lại với một file cụ thể, hãy báo lỗi (có thể là lỗ hổng parser – xem SECURITY.md) |
 | `YARA lỗi: …` / `heuristic lỗi: …` | Engine lỗi với file đó | Báo lỗi kèm SHA-256 của file |
+| `YARA: file luật không biên dịch được: crime_kasper_oct17.yar: … invalid field name "imphash"` (và nhiều file luật signature-base khác), **mọi file** đều ra CHƯA QUÉT ĐỦ | **Mac chip Intel:** wheel chính thức `yara-python` 4.5.4 cho macOS x86_64 có module `pe` không có hàm `imphash()`, nên luật đi kèm dùng hàm này không biên dịch được. Thấy trên runner `macos-26-intel` của GitHub Actions (2026-12-10); Mac chip Apple (arm64) không bị | Dùng Docker ([USAGE.md](USAGE.md#docker)) – image Linux nạp đủ luật. Hoặc `--no-yara`: kết quả không còn CHƯA QUÉT ĐỦ vì lý do này nhưng **mất lớp YARA**. Build `yara-python` từ mã nguồn kèm OpenSSL có thể sửa được, nhưng chưa được kiểm chứng |
 
 ## Mã thoát 3 – lỗi
 
