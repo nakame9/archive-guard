@@ -47,7 +47,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # macOS: runner Intel (macos-26-intel, cùng macOS 26 với macos-latest). Từ 2026-12-10 runner arm64
+        # (macos-latest) liên tục không được cấp ("not acquired by Runner… capacity constraints")
+        os: [ubuntu-latest, windows-latest, macos-26-intel]
         python: ["3.10", "3.13"]
         include:
           # arm64: seccomp chưa hỗ trợ → test kiểm tra trạng thái sandbox không bị báo quá mức thực tế
@@ -113,7 +115,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest]
+        # macOS: runner Intel (macos-26-intel, cùng macOS 26 với macos-latest). Từ 2026-12-10 runner arm64
+        # (macos-latest) liên tục không được cấp ("not acquired by Runner… capacity constraints")
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-26-intel]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
