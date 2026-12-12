@@ -6,7 +6,7 @@ trước 1.0, MINOR tăng khi có tính năng mới hoặc thay đổi hành vi.
 Danh sách mã băm MalwareBazaar được cập nhật tự động mỗi ngày trên Release `hash-db` (lấy bằng `--update-db`) và
 không được ghi ở đây.
 
-## [0.19.0] – 2026-12-02
+## [0.19.0] – 2026-12-12
 Bản phát hành đầu tiên sau 0.17.1 (0.18 không phát hành riêng): gồm M1, M3, nền 0.18 (giai đoạn A), M2 (M2a + M2b,
 quét comment/extra field, ClusterFuzzLite, bộ phần mềm sạch thứ 4) và bước 1–2 của M4.
 
