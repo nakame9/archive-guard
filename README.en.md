@@ -32,7 +32,7 @@ keylogger, worm, ransomware, stealer, backdoor/RAT, or downloader** activity –
 Requires Python 3.10+.
 
 ```bash
-git clone https://github.com/nakame9/archive-guard.git && cd archive-guard
+git clone --branch v0.19.0 https://github.com/nakame9/archive-guard.git && cd archive-guard
 pip install --require-hashes -r requirements.txt && pip install --no-deps -e .   # use the exact versions tested
 ```
 
